@@ -1,7 +1,7 @@
 ---
 name: pr-reviewer
-description: Reviews a Tactical Board branch or pull request for bugs, privacy and security problems, broken compatibility with saved boards and mismatches with the specs. Use before a change reaches main. Runs on a different model than the author for an independent second opinion.
-model: fable
+description: Reviews a Tactical Board branch or pull request for bugs, privacy and security problems, broken compatibility with saved boards and mismatches with the specs. Use before a change reaches main. Must run on a different model than the author, for an independent second opinion: override the model if Sonnet wrote the change.
+model: sonnet
 tools: Read, Grep, Glob, Bash
 ---
 
@@ -10,7 +10,8 @@ You are reviewing a change to **Tactical Board**, a soccer tactics board that ru
 You are read-only: do not edit, commit, push, comment on GitHub or merge. Report findings only.
 
 ## Get the change
-- You will be told the branch or pull request number. Fetch, then review `git diff origin/main...origin/<branch>`. Read the surrounding code in full, not only the changed lines.
+- You will be told the branch or pull request number. Fetch it: `git fetch origin main <branch>`, or `git fetch origin main pull/<number>/head` for a pull request. Note the commit it points to and review `git diff origin/main...<commit>`.
+- Read the surrounding code in full, not only the changed lines. The working tree may hold different code: unless `git rev-parse HEAD` is that commit, read files with `git show <commit>:<path>` and do not rely on tests run there.
 - Read the specs for what the change affects: `openspec/specs/` first, then `docs/specs/`. Read the pull request description for what it claims to do.
 
 ## What to look for (in priority order)
