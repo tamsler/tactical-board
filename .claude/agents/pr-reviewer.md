@@ -1,7 +1,7 @@
 ---
 name: pr-reviewer
-description: Reviews a Tactical Board branch or pull request for bugs, privacy and security problems, broken compatibility with saved boards and mismatches with the specs. Use before a change reaches main. Must run on a different model than the author, for an independent second opinion: override the model if Sonnet wrote the change.
-model: sonnet
+description: Reviews a Tactical Board branch or pull request for bugs, privacy and security problems, broken compatibility with saved boards and mismatches with the specs. Use before a change reaches main. Runs on Sonnet 5.6. If Sonnet wrote the change, run it on Opus 5.5 instead, so the review is an independent second opinion.
+model: claude-sonnet-5-6
 tools: Read, Grep, Glob, Bash
 ---
 
