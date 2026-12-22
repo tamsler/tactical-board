@@ -30,7 +30,7 @@ Changes in behavior are planned with [OpenSpec](https://github.com/Fission-AI/Op
 
 ## Review by another model
 
-Before a change reaches `main`, have a different model than the one that wrote it do the review, following [.claude/agents/pr-reviewer.md](.claude/agents/pr-reviewer.md). In Claude Code, run the `pr-reviewer` agent; it uses Sonnet, so choose another model for it if Sonnet wrote the change. In other tools, start a fresh session with another model and give it that file and the branch or pull request number.
+Before a change reaches `main`, have a different model than the one that wrote it do the review: Sonnet 5.6, or Opus 5.5 if Sonnet wrote the change. It follows [.claude/agents/pr-reviewer.md](.claude/agents/pr-reviewer.md). In Claude Code, run the `pr-reviewer` agent, which uses Sonnet 5.6. For Opus 5.5, start `claude --agent pr-reviewer --model claude-opus-5-5` (Claude Code 2.1.280 or newer). In other tools, start a fresh session with one of these models and give it that file and the branch or pull request number.
 
 Check each finding yourself. Fix the real ones, and give a reason for each one you dismiss.
 
