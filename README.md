@@ -91,6 +91,10 @@ documents above for anything it covers. Add a CHANGELOG entry under
 Thomas Amsler, [info@tacticalboard.app](mailto:info@tacticalboard.app). Bugs
 and ideas go in [GitHub issues](https://github.com/tamsler/tactical-board/issues).
 
+## Security
+
+To report a vulnerability, see [SECURITY.md](SECURITY.md).
+
 ## License
 
 [MIT](LICENSE)
